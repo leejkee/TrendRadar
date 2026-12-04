@@ -1,0 +1,48 @@
+app:
+  timezone: Asia/Shanghai
+  show_version_update: false
+schedule:
+  enabled: false
+platforms:
+  enabled: false
+rss:
+  enabled: true
+  feeds:
+    - id: steam-cn-specials
+      name: 本周 Steam 打折游戏（国区精选）
+      url: http://steam-rss:8000/steam.xml
+web_search:
+  enabled: false
+report:
+  mode: current
+filter:
+  method: keyword
+display:
+  region_order: [standalone]
+  regions:
+    hotlist: false
+    new_items: false
+    rss: false
+    web_search: false
+    standalone: true
+    ai_analysis: false
+  standalone:
+    platforms: []
+    rss_feeds: [steam-cn-specials]
+    max_items: 0
+notification:
+  enabled: false
+storage:
+  backend: local
+  local:
+    data_dir: output
+    retention_days: 30
+ai_analysis:
+  enabled: false
+ai_translation:
+  enabled: false
+advanced:
+  version_check_url: ""
+  configs_version_check_url: ""
+  rss:
+    timeout: 20

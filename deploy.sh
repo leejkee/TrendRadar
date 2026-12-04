@@ -2,13 +2,17 @@
 set -euo pipefail
 
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-env_file=${1:-"$repo_dir/docker/.env"}
+theme=${1:-}
 
-if [[ ! -r "$env_file" ]]; then
-  printf '无法读取部署配置 %s\n' "$env_file" >&2
+if [[ ! "$theme" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ || $# -gt 2 ]]; then
+  printf '用法：%s <主题> [环境文件]\n' "$0" >&2
   exit 1
 fi
 
-compose=(docker compose --env-file "$env_file" -f "$repo_dir/docker/docker-compose-build.yml")
-"${compose[@]}" up -d --build trendradar
-"${compose[@]}" ps trendradar
+script="$repo_dir/scripts/$theme/deploy.sh"
+if [[ ! -f "$script" ]]; then
+  printf '找不到部署主题 %s\n' "$theme" >&2
+  exit 1
+fi
+
+exec bash "$script" "${@:2}"
