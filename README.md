@@ -2747,6 +2747,8 @@ advanced:
 
 ### 6. Docker 部署
 
+部署指定的 RSS 主题可运行 `./deploy.sh <主题>`，部署全部可运行 `./deploy.sh all`。参见 [RSS 主题部署](scripts/README.md)。
+
 **镜像说明：**
 
 TrendRadar 提供两个独立的 Docker 镜像，可根据需求选择部署：

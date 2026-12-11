@@ -1,0 +1,48 @@
+app:
+  timezone: Asia/Shanghai
+  show_version_update: false
+schedule:
+  enabled: false
+platforms:
+  enabled: false
+rss:
+  enabled: true
+  feeds:
+    - id: jandan-top
+      name: 煎蛋无聊图热榜
+      url: https://rsshub.app/jandan/top
+web_search:
+  enabled: false
+report:
+  mode: current
+filter:
+  method: keyword
+display:
+  region_order: [standalone]
+  regions:
+    hotlist: false
+    new_items: false
+    rss: false
+    web_search: false
+    standalone: true
+    ai_analysis: false
+  standalone:
+    platforms: []
+    rss_feeds: [jandan-top]
+    max_items: 0
+notification:
+  enabled: false
+storage:
+  backend: local
+  local:
+    data_dir: output
+    retention_days: 30
+ai_analysis:
+  enabled: false
+ai_translation:
+  enabled: false
+advanced:
+  version_check_url: ""
+  configs_version_check_url: ""
+  rss:
+    timeout: 20
